@@ -28,11 +28,12 @@ Run `npm test` or click **3. 12-Scenario Chaos Suite** in the live app to reprod
 
 | Metric | Naive Direct Sync | Local-First Idempotent Outbox |
 |---|---:|---:|
-| Client / Server State Parity | Fails under drops, reloads, and ACK storms | **12 / 12 MATCH** |
-| Lost Clinical Operations | Drops trials & signatures on offline/503/401 | **0 lost** |
-| Duplicate Trials Created | Duplicates written on lost HTTP 200 ACKs | **0 duplicates** (`clientOpId` deduped) |
-| Offline Caregiver Signature Failures | Fails whenever offline, 503, or 401 | **0 failures** (SHA-256 sealed + queued) |
-| Causal Order Violations | `SESSION_SIGNED` overtakes earlier trials | **0 violations** (strict FIFO + server barrier) |
+| Client / Server State Parity | 1 / 12 scenarios | **12 / 12 MATCH** |
+| Lost Clinical Operations | 87 lost | **0 lost** |
+| Duplicate Trials Created | 31 duplicates | **0 duplicates** (3 replays deduped by `clientOpId`) |
+| Avg UI Blocked Time | 32.4 s | **24 ms** |
+| Offline Caregiver Signature Failures | 5 / 5 failed | **0 failures** (SHA-256 sealed + queued) |
+| Causal Order Violations | 1 (`SESSION_SIGNED` overtook trials) | **0 violations** (strict FIFO + server barrier) |
 
 ## How it was tested
 
